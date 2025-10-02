@@ -1,10 +1,26 @@
-# The example function below keeps track of the opponent's history and plays whatever the opponent played two plays ago. It is not a very good player so you will need to change the code to pass the challenge.
-
 def player(prev_play, opponent_history=[]):
-    opponent_history.append(prev_play)
+    # Record opponent's last move
+    if prev_play:
+        opponent_history.append(prev_play)
 
+    # Default move
     guess = "R"
-    if len(opponent_history) > 2:
-        guess = opponent_history[-2]
+
+    if opponent_history:
+        # Count frequency of opponent's moves
+        counts = {"R": 0, "P": 0, "S": 0}
+        for move in opponent_history:
+            counts[move] += 1
+
+        # Predict opponent's next move as their most frequent move
+        predicted = max(counts, key=counts.get)
+
+        # Play the move that beats the predicted move
+        if predicted == "R":
+            guess = "P"
+        elif predicted == "P":
+            guess = "S"
+        elif predicted == "S":
+            guess = "R"
 
     return guess
